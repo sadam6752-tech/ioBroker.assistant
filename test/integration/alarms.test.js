@@ -249,6 +249,31 @@ test('NLU: alarm time said in words or after a day word (prod 2026-12-28)', () =
     assert.deepEqual(parseClockTime('at 6 30'), { hour: 6, minute: 30 });
 });
 
+test('NLU: a date in an alarm is not its clock time', () => {
+    const expectAlarm = (text, hour, minute) => {
+        const r = nlu.parse(text);
+        assert.equal(r?.action, 'alarmSet', text);
+        assert.equal(r.hour, hour, text);
+        assert.equal(r.minute, minute, text);
+    };
+    expectAlarm('Wecker am 12.10. um sieben', 7, 0);
+    expectAlarm('Wecker um 7 am 12.10.', 7, 0);
+    expectAlarm('Wecker am 3.10. auf 7', 7, 0);
+    expectAlarm('Wecker für den 3.10. auf 7', 7, 0);
+    expectAlarm('Wecker 12.10. um 7', 7, 0);
+    expectAlarm('Wecker am Montag den 3.10. um 7', 7, 0);
+    expectAlarm('поставь будильник на 12.10 в 7', 7, 0);
+    expectAlarm('будильник в 7 12.10', 7, 0);
+    expectAlarm('set an alarm on 12.10. at 7', 7, 0);
+    // a date and a time with a dot
+    expectAlarm('Wecker am 12.10. um 6.30', 6, 30);
+    expectAlarm('Wecker am 12.10. auf 6 30', 6, 30);
+    // no date: these stay times
+    expectAlarm('Wecker am Montag 6.30', 6, 30);
+    expectAlarm('Wecker auf 12.10', 12, 10);
+    expectAlarm('Wecker um 6.10 Uhr', 6, 10);
+});
+
 test('NLU: real alarm and timer labels still work', () => {
     assert.equal(nlu.parse('Wecker um 7 Uhr für die Arbeit').label, 'arbeit');
     assert.equal(nlu.parse('Wecker für 6.30 Uhr für den Zug').label, 'zug');

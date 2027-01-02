@@ -856,6 +856,13 @@ const CLOCK_RE =
  */
 const DOT_CLOCK_RE =
     /(?<![\d.,])(\d{1,2})\.(\d{2})(?=\s*(?:uhr|o.?clock|утра|вечера|ночи|дня)(?![\p{L}]))|(?<=(?<![\p{L}])(?:в|во)\s+)(\d{1,2})\.(\d{2})(?=\s*час)|(?<=(?<![\p{L}])(?:um|gegen|auf|fuer|at|for|на|в|во|к)\s+)(\d{1,2})\.(\d{2})(?![\d,]|\.\d)(?!\s*(?:minut|stund|sekund|min|sek|hour|second|grad|prozent|percent|минут|секунд|градус|процент|час|[%°]))/u;
+/**
+ * A date in an alarm sentence, day and month as numbers: after "am", "den", "vom", "on", "the" … ("am 12.10."), or
+ * before the clock time ("на 12.10 в 7"). The month has two digits up to 12, so "am Montag 6.30" and "zum 6.30" stay
+ * times; so does "am 12.10 Uhr".
+ */
+const ALARM_DATE_RE =
+    /(?<=(?<![\p{L}])(?:am|den|der|dem|vom|zum|on|the)\s+)(?:0?[1-9]|[12]\d|3[01])(?:\.\s*|\s+)(?:0[1-9]|1[0-2])(?![\d:,])\.?(?!\s*(?:uhr|o.?clock))|(?<![\d.,:])(?:0?[1-9]|[12]\d|3[01])\.(?:0[1-9]|1[0-2])\.?(?=\s+(?:um|at|auf|в|во|на)\s+\d{1,2}(?!\d)(?!\s*(?:minut|stund|sekund|min|sek|hour|second|минут|секунд|час(?!ов)|дн)))/gu;
 /** Percent values, removed before looking for a clock time ("um 20 Prozent" is no time) */
 const PERCENT_RE = /\d+(?:[.,]\d+)?\s*(?:%|prozent|percent|процент\p{L}*)/giu;
 /** Day words for a clock time, the longer first ("übermorgen" before "morgen") */
@@ -1041,6 +1048,14 @@ export function parseClockTime(text: string, alarm = false): { hour: number; min
         )
         .join(' ');
 
+    // The date of an alarm is no clock time: "Wecker am 12.10. um sieben" is 7:00, not 12:10.
+    let dated = false;
+    if (alarm) {
+        const withoutDate = t.replace(ALARM_DATE_RE, ' ');
+        dated = withoutDate !== t;
+        t = withoutDate;
+    }
+
     const pm = /(?<![\p{L}])(pm|nachmittags|abends|вечера|вечером)(?![\p{L}])/u.test(t);
     const am = /(?<![\p{L}])(am|morgens|vormittags|utra|утра|утром|nachts)(?![\p{L}])/u.test(t);
     const applyMeridiem = (h: number): number => {
@@ -1133,6 +1148,15 @@ export function parseClockTime(text: string, alarm = false): { hour: number; min
             return time;
         }
     }
+    // "um/at/в H" (bare hour after an explicit time preposition) — but not when a duration unit follows,
+    // so "Timer um 5 Minuten" is not misread as 5 o'clock.
+    if (
+        (m = t.match(
+            /(?<![\p{L}])(?:um|at|в|во)\s+(\d{1,2})(?![\d:])(?!\s*(?:minut|stund|sekund|min|sek|hour|second))/u,
+        ))
+    ) {
+        return ok(applyMeridiem(+m[1]), 0);
+    }
     // A wake-up: the alarm word already says it is a clock time, so "6.30" and "6 30" need no preposition right
     // before them ("будильник на завтра утром 6.30", "Wecker morgen früh 6 30").
     if (alarm) {
@@ -1147,11 +1171,11 @@ export function parseClockTime(text: string, alarm = false): { hour: number; min
             }
         }
     }
-    // "um/at/в H" (bare hour after an explicit time preposition) — but not when a duration unit follows,
-    // so "Timer um 5 Minuten" is not misread as 5 o'clock.
+    // "auf H" next to a date ("Wecker für den 3.10. auf 7"): without the date the caller takes the bare number.
     if (
+        dated &&
         (m = t.match(
-            /(?<![\p{L}])(?:um|at|в|во)\s+(\d{1,2})(?![\d:])(?!\s*(?:minut|stund|sekund|min|sek|hour|second))/u,
+            /(?<![\p{L}])(?:auf|fuer|for|на)\s+(\d{1,2})(?![\d:.,]\d|\d)(?!\s*(?:minut|stund|sekund|min|sek|hour|second|минут|секунд|час))/u,
         ))
     ) {
         return ok(applyMeridiem(+m[1]), 0);
