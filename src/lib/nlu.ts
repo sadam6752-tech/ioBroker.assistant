@@ -1028,6 +1028,13 @@ const WEEKDAYS: [RegExp, number][] = [
 ];
 
 /**
+ * The English "am" of a clock time ("12 am", "12 o'clock am"). In German "am" is a preposition: "am Montag um 12 Uhr" is
+ * noon, and so is "um 12 am Montag" — there it stands after the hour, but a day follows.
+ */
+const AM_RE =
+    /(?:\d\s*|clock\s+)am(?![\p{L}])(?!\s+(?:\d|\p{L}+tag|mittwoch|sonnabend|abend|morgen|wochenende|naechsten|kommenden))/u;
+
+/**
  * Parse a clock time from free text (de/en/ru): "7:30", "7 Uhr", "7 Uhr 30", "halb acht" (7:30),
  * "viertel nach sieben" (7:15), "viertel vor acht"/"dreiviertel acht" (7:45), "zwanzig nach sieben" (7:20),
  * "zehn vor acht" (7:50), "fünf nach halb acht" (7:35), "half past seven", "twenty past seven",
@@ -1049,6 +1056,8 @@ export function parseClockTime(text: string, alarm = false): { hour: number; min
         .join(' ');
 
     // The date of an alarm is no clock time: "Wecker am 12.10. um sieben" is 7:00, not 12:10.
+    // "am" is judged with the date still there: "um 12 am 24.12." would be left as "um 12 am".
+    const englishAm = AM_RE.test(t);
     let dated = false;
     if (alarm) {
         const withoutDate = t.replace(ALARM_DATE_RE, ' ');
@@ -1057,7 +1066,7 @@ export function parseClockTime(text: string, alarm = false): { hour: number; min
     }
 
     const pm = /(?<![\p{L}])(pm|nachmittags|abends|вечера|вечером)(?![\p{L}])/u.test(t);
-    const am = /(?<![\p{L}])(am|morgens|vormittags|utra|утра|утром|nachts)(?![\p{L}])/u.test(t);
+    const am = englishAm || /(?<![\p{L}])(morgens|vormittags|utra|утра|утром|nachts)(?![\p{L}])/u.test(t);
     const applyMeridiem = (h: number): number => {
         if (pm && h < 12) {
             return h + 12;

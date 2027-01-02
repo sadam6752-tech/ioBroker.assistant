@@ -238,10 +238,13 @@ train it twice.
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-* (@Garfonso) A question about a door or window contact is answered with "open" or "closed" instead of "on" or "off"
 * (@sadam6752-tech) Alarm times with a dot are understood: "Wecker für 6.30 Uhr stellen", "Wecker auf 6.30", "будильник на 6.30" set 6:30 instead of 6:00, also when the time is said in words ("на шесть тридцать", "at six thirty") or after a day word ("на завтра утром 6.30"); "um 18.45" also works for a device command for later. Decimals and dates stay what they are ("21.5 Grad", "am 24.12.")
 * (@sadam6752-tech) An alarm no longer gets the rest of the command as its label ("uhr stellen" for "Wecker für 7 Uhr stellen"); real labels stay ("… für den Zug")
 * (@sadam6752-tech) A timer with a decimal duration runs as long as said: "Timer 1,5 Stunden" and "таймер на 1,5 часа" were 5 hours or an alarm at 5:00
+
+### 1.24.1 (2027-01-02)
+* (@Garfonso) A question about a door or window contact is answered with "open" or "closed" instead of "on" or "off"
+* (@GermanBluefox) "Wecker am Montag um 12 Uhr" sets the alarm to noon instead of midnight: the German "am" was read as the English "am"
 
 ### 1.24.0 (2026-12-27)
 * (@GermanBluefox) The passwords and encryption keys of the ESPHome satellites are stored encrypted (needs js-controller 7.0.7)
@@ -256,10 +259,6 @@ train it twice.
 
 ### 1.21.4 (2026-12-20)
 * (@sadam6752-tech) Speech recognition per language: a new column in the table "Voice per answer language" picks the speech-to-text provider for that language (e.g. Canary of ioBroker.voice for Russian, Whisper for German); empty keeps the provider above, the fallback applies to every row
-
-### 1.21.3 (2026-12-19)
-* (@sadam6752-tech) Spoken replies for ESPHome satellites are compressed FLAC (FIXED and LPC predictors, Rice residual) instead of uncompressed: a 48 kHz reply needs about 35 kB/s instead of 96 kB/s, so it no longer stalls or breaks off on a weak Wi-Fi link
-* (@GermanBluefox) Fixed: clock time "M nach/vor H" followed by a full stop was parsed wrong (#70)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
