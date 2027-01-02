@@ -238,6 +238,7 @@ train it twice.
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (@Garfonso) A question about a door or window contact is answered with "open" or "closed" instead of "on" or "off"
 * (@sadam6752-tech) Alarm times with a dot are understood: "Wecker für 6.30 Uhr stellen", "Wecker auf 6.30", "будильник на 6.30" set 6:30 instead of 6:00, also when the time is said in words ("на шесть тридцать", "at six thirty") or after a day word ("на завтра утром 6.30"); "um 18.45" also works for a device command for later. Decimals and dates stay what they are ("21.5 Grad", "am 24.12.")
 * (@sadam6752-tech) An alarm no longer gets the rest of the command as its label ("uhr stellen" for "Wecker für 7 Uhr stellen"); real labels stay ("… für den Zug")
 * (@sadam6752-tech) A timer with a decimal duration runs as long as said: "Timer 1,5 Stunden" and "таймер на 1,5 часа" were 5 hours or an alarm at 5:00
@@ -266,7 +267,7 @@ train it twice.
 
 MIT License
 
-Copyright (c) 2026 Denis Haev <dogafox@gmail.com>
+Copyright (c) 2026-2027 Denis Haev <dogafox@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
