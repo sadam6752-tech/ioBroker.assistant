@@ -1,19 +1,19 @@
 {
   "hostInit": [
-    "assets/Components-C4lqmQno.js",
-    "assets/hostInit-O6GRRtJv.js",
-    "assets/index-P2Xu9kJm.js",
+    "assets/Components-DDx5VeLK.js",
+    "assets/hostInit-0sHaP25F.js",
+    "assets/index-BnyTyFZV.js",
     "customComponents.js",
-    "assets/_virtual_mf-localSharedImportMap___mfe_internal__ConfigCustomAssistant__mf_owner__1-DPG7XLg9.js",
+    "assets/_virtual_mf-localSharedImportMap___mfe_internal__ConfigCustomAssistant__mf_owner__1-DK5jXpn4.js",
     "assets/rolldown-runtime-9C0vUP4u.js",
-    "assets/_virtual_mf___mfe_internal__ConfigCustomAssistant__mf_owner__27222310184935__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-B6ur0tei.js",
-    "assets/_virtual_mf___mfe_internal__ConfigCustomAssistant__mf_owner__27222310184935__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-ClqbiZ94.js",
-    "assets/_virtual_mf___mfe_internal__ConfigCustomAssistant__mf_owner__27222310184935__loadShare__shared-C9a1pO9j.js",
-    "assets/helpers-CNHzo155.js",
-    "assets/vite-preload-helper-nldAWQd6.js",
-    "assets/dist-Cnxr-ruU.js",
-    "assets/_virtual_mf___mfe_internal__ConfigCustomAssistant__mf_owner__27222310184935__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CzC8Z8MR.js",
-    "assets/utils-DmVoYT7i.js"
+    "assets/_virtual_mf___mfe_internal__ConfigCustomAssistant__mf_owner__100521421041105__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-BLUDlYph.js",
+    "assets/_virtual_mf___mfe_internal__ConfigCustomAssistant__mf_owner__100521421041105__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-sGEKtwJ6.js",
+    "assets/_virtual_mf___mfe_internal__ConfigCustomAssistant__mf_owner__100521421041105__loadShare__shared-DZD5iW3r.js",
+    "assets/helpers-CM5uPEuL.js",
+    "assets/vite-preload-helper-DBu70wCt.js",
+    "assets/dist-BMXuaY2T.js",
+    "assets/_virtual_mf___mfe_internal__ConfigCustomAssistant__mf_owner__100521421041105__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-JtDDDJK3.js",
+    "assets/utils-BaZUi4hn.js"
   ],
   "remoteEntries": [],
   "remoteManifests": []

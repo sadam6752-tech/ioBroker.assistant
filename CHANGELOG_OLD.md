@@ -1,4 +1,8 @@
 # Older changes
+## 1.21.3 (2026-12-19)
+* (@sadam6752-tech) Spoken replies for ESPHome satellites are compressed FLAC (FIXED and LPC predictors, Rice residual) instead of uncompressed: a 48 kHz reply needs about 35 kB/s instead of 96 kB/s, so it no longer stalls or breaks off on a weak Wi-Fi link
+* (@GermanBluefox) Fixed: clock time "M nach/vor H" followed by a full stop was parsed wrong (#70)
+
 ## 1.21.2 (2026-12-17)
 * (@GermanBluefox) A text of more than 40 words is no command: the summary of Mio (admin) set an alarm for 2 o'clock from "Seite 21_Alarm" of its findings
 * (@GermanBluefox) Message `ask` takes `purpose: 'chat'`: a free question without anything of the house, like a wake word for free questions

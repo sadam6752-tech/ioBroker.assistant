@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "assistant",
-    "version": "1.24.0",
+    "version": "1.24.1",
     "news": {
+      "1.24.1": {
+        "en": "A question about a door or window contact is answered with \"open\" or \"closed\" instead of \"on\" or \"off\"\n\"Wecker am Montag um 12 Uhr\" sets the alarm to noon instead of midnight: the German \"am\" was read as the English \"am\"",
+        "de": "Eine Frage zu einem Tür- oder Fensterkontakt wird mit \"offen\" oder \"geschlossen\" anstelle von \"on\" oder \"off\" beantwortet\n\"Wecker am Montag um 12 Uhr\" stellt den Alarm auf Mittag statt Mitternacht: das deutsche \"am\" wurde als das englische \"am\" gelesen",
+        "ru": "На вопрос о контакте с дверью или окном отвечают «открыто» или «закрыто» вместо «включено» или «выключено»\n«Wecker am Montag um 12 Uhr» устанавливает будильник на полдень вместо полуночи: немецкое «am» читалось как английское «am»",
+        "pt": "Uma pergunta sobre um contato de porta ou janela é respondida com \"aberto\" ou \"fechado\" em vez de \"ligado\" ou \"desligado\"\n\"Wecker am Montag um 12 Uhr\" define o alarme para o meio-dia em vez da meia-noite: o alemão \"am\" foi lido como o inglês \"am\"",
+        "nl": "Een vraag over een deur of raamcontact wordt beantwoord met \"open\" of \"gesloten\" in plaats van \"aan\" of \"uit\"\n\"Wecker am Montag um 12 Uhr\" zet het alarm op middag in plaats van middernacht: de Duitse \"am\" werd gelezen als de Engelse \"am\"",
+        "fr": "Une question concernant un contact de porte ou de fenêtre est répondue par \"ouvert\" ou \"fermé\" au lieu de \"on\" ou \"off\"\n\"Wecker am Montag um 12 Uhr\" met l'alarme à midi au lieu de minuit: l'allemand \"am\" a été lu comme l'anglais \"am\"",
+        "it": "Una domanda su una porta o un contatto finestra viene risposto con \"aperto\" o \"chiuso\" invece di \"on\" o \"off\"\n\"Wecker am Montag um 12 Uhr\" imposta l'allarme a mezzogiorno invece di mezzanotte: la \"am\" tedesca è stata letta come \"am\" inglese",
+        "es": "Una pregunta sobre un contacto de puerta o ventana es contestada con \"abierto\" o \"cerrado\" en lugar de \"on\" o \"off\"\n\"Wecker am Montag um 12 Uhr\" pone la alarma al mediodía en lugar de la medianoche: la \"am\" alemana fue leída como la \"am\" inglesa",
+        "pl": "Na pytanie o kontakt z drzwiami lub oknem odpowiada \"otwarte\" lub \"zamknięte\" zamiast \"włączone\" lub \"wyłączone\"\n\"Wecker am Montag um 12 Uhr\" ustawia alarm na południe zamiast północy: niemiecki \"am\" został odczytany jako angielski \"am\"",
+        "uk": "Питання про дверний або віконний контакт відповідає \"відкритому\" або \"закритому\" замість \"on\" або \"off\"\n\"Ми радіємо Монтаг um 12 Uhr\" встановлює сигналізацію замість півночі: німецький \"ам\" читати як англійський \"ам\"",
+        "zh-cn": "关于门窗接触的问题用\"打开\"或\"关闭\"来回答,而不是\"打开\"或\"关闭\"\n\"Wecker am Montag um 12 Uhr\"将警报设定为中午而不是午夜:德语的\"am\"读作英语的\"am\""
+      },
       "1.24.0": {
         "en": "The passwords and encryption keys of the ESPHome satellites are stored encrypted (needs js-controller 7.0.7)",
         "de": "Die Passwörter und Keys der ESPHome-Satelliten sind verschlüsselt (benötigt JS-Controller 7.0.7)",
@@ -80,19 +93,6 @@
         "pl": "Tekst zawierający więcej niż 40 słów nie jest poleceniem: podsumowanie Mio (admin) ustawiło alarm na godzinę 2 z „Seite 21_Alarm” swoich ustaleń\nWiadomość „zapytaj” ma „cel: „czat”: darmowe pytanie bez niczego z domu, jak słowo budzące darmowe pytania",
         "uk": "Текст більше 40 слів не є командою: резюме Mio (admin) встановив будильник на 2 годину з «Seite 21_Alarm» своїх висновків\nПовідомлення `ask` має `мету: «чат»: безкоштовне запитання без нічого з дому, як пробудження для безкоштовних питань",
         "zh-cn": "超过40个字的文字不是命令：Mio（管理员）的摘要将调查结果从 “Seite 21_Alarm” 中提醒了两点\n消息 “ask” 采用 “目的：'聊天” '：一个没有房子里任何事情的免费问题，比如免费提问的叫醒词"
-      },
-      "1.21.1": {
-        "en": "Alarms/timers: spelled-out numbers like \"fünfzehn Uhr\" or \"zwanzig Minuten\" are recognized, \"einen\" is no longer read as 1 o'clock (#68)\nClock times like \"zwanzig nach sieben\", \"zehn vor acht\" or \"twenty past seven\" are understood (were 20:00 and 10:00)",
-        "de": "Alarme/Timer: Zahlen wie „15 Uhr“ oder „20 Minuten“ werden erkannt, „einen“ wird nicht mehr als 1 Uhr gelesen (#68)\nUhrzeiten wie „zwanzig nach sieben“, „zehn vor acht“ oder „20 nach 7“ werden verstanden (waren 20:00 und 10:00)",
-        "ru": "Будильники/таймеры: прописанные цифры, такие как «fünfzehn Uhr» или «zwanzig Minuten», распознаются, «einen» больше не считается как 1 час (#68)\nПод часами понимаются такие часы, как «zwanzig nach sieben», «zehn vor acht» или «двадцать семь» (в 20:00 и 10:00)",
-        "pt": "Alarmes: números como “fünfzehn Uhr” ou “zwanzig Minuten” são reconhecidos, “einen” não é mais lido como 1 hora (#68)\nHorários como “zwanzig nach sieben”, “zehn vor acht” ou “vinte e sete” são entendidos (eram 20h e 10h)",
-        "nl": "Alarms/timers: gespelde getallen zoals „fünfzehn Uhr” of „zwanzig Minuten” worden herkend, „einen” wordt niet langer gelezen als 1 uur (#68)\nKloktijden zoals „zwanzig nach sieben”, „zehn vor acht” of „twintig over zeven” worden begrepen (waren 20:00 en 10:00)",
-        "fr": "Alarmes/minuteries : les chiffres épelés tels que « fünfzehn Uhr » ou « zwanzig Minuten » sont reconnus, « einen » ne se lit plus à 1 heure (#68)\nLes heures comme « zwanzig nach sieben », « zehn vor acht » ou « sept heures et vingt et demie » sont comprises (entre 20 h et 10 h)",
-        "it": "Allarmi e timer: i numeri scritti come «fünfzehn Uhr» o «zwanzig Minuten» sono riconosciuti, «einen» non è più l'una (#68)\nSi intendono orari come «zwanzig nach sieben», «zehn vor acht» o «sette e venticinque» (erano 20:00 e 10:00)",
-        "es": "Alarmas/temporizadores: se reconocen números deletreados como «fünfzehn Uhr» o «zwanzig Minuten», «einen» ya no se lee como la 1 en punto (#68)\nSe entienden horarios como «zwanzig nach sieben», «zehn vor acht» o «siete y veinte y veinte» (eran 20:00 y 10:00)",
-        "pl": "Alarmy/timery: rozpoznawane są liczby, takie jak „fünfzehn Uhr” lub „zwanzig Minuten”, „einen” nie jest już odczytywane jako godzina 1 (#68)\nRozumie się czasy zegara takie jak „zwanzig nach sieben”, „zehn vor acht” lub „dwadzieścia po siedmiu” (były 20:00 i 10:00)",
-        "uk": "Сигналізації/таймери: виведені цифри типу «fünfzehn Uhr» або «zwanzig Minuten» розпізнаються, «einen» більше не читається як 1 година (#68)\nПід час годинника, як-от «zwanzig nach sieben», «zehn vor acht» або «двадцять минуло сім» розуміються (було 20:00 та 10:00)",
-        "zh-cn": "警报/计时器：像 “fünfzehn Uhr” 或 “zwanzig Minuten” 这样的拼写数字可以识别，“einen” 不再读作 1 点钟 (#68)\n可以理解 “zwanzig nach sieben”、“zehn vor acht” 或 “七点二十分” 之类的时钟时间（分别为 20:00 和 10:00）"
       }
     },
     "titleLang": {

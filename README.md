@@ -237,7 +237,7 @@ train it twice.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.24.1 (2027-01-02)
 * (@Garfonso) A question about a door or window contact is answered with "open" or "closed" instead of "on" or "off"
 * (@GermanBluefox) "Wecker am Montag um 12 Uhr" sets the alarm to noon instead of midnight: the German "am" was read as the English "am"
 
@@ -254,10 +254,6 @@ train it twice.
 
 ### 1.21.4 (2026-12-20)
 * (@sadam6752-tech) Speech recognition per language: a new column in the table "Voice per answer language" picks the speech-to-text provider for that language (e.g. Canary of ioBroker.voice for Russian, Whisper for German); empty keeps the provider above, the fallback applies to every row
-
-### 1.21.3 (2026-12-19)
-* (@sadam6752-tech) Spoken replies for ESPHome satellites are compressed FLAC (FIXED and LPC predictors, Rice residual) instead of uncompressed: a 48 kHz reply needs about 35 kB/s instead of 96 kB/s, so it no longer stalls or breaks off on a weak Wi-Fi link
-* (@GermanBluefox) Fixed: clock time "M nach/vor H" followed by a full stop was parsed wrong (#70)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
